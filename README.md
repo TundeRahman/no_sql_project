@@ -18,7 +18,7 @@ A music streaming company (Sparkify, a fictional company) collects user activity
 | Business question | Table | Organised by |
 |---|---|---|
 | What was playing at a given point in a session? | `user_song_sessions` | Session, then position in session |
-| What did a user play in a session, in order? | `query2` | User and session, then position |
+| What did a user play in a session, in order? | `user_session_playlist` | User and session, then position |
 | Which users listened to a particular song? | `song_and_user` | Song, then user |
 
 ## How this applies to your business
@@ -34,13 +34,19 @@ It is not the right choice for every problem. If your team needs open-ended repo
 
 ## Explore it
 
-Open [`No_SQL_Project.ipynb`](No_SQL_Project.ipynb) to read the full process with its results. To run it, you need Python, a local Cassandra instance, and the course's `event_data` folder, which is not included here.
+Open [`No_SQL_Project.ipynb`](No_SQL_Project.ipynb) to read the full process with its results. It explains why each table is organised the way it is. To run it, you need Python and a local Cassandra instance.
+
+| Location | Contents |
+|---|---|
+| `No_SQL_Project.ipynb` | Data preparation, table design and test queries |
+| `event_data/` | The daily activity files (course-provided) |
+| `event_datafile_new.csv` | The combined, cleaned file |
 
 ## What I would add for a production client
 
 - Replication across several servers (this demo uses one copy)
 - Prepared statements and batch loading for speed
-- Clearer table names and automated data checks
+- Automated data checks
 
 ## About this project
 
